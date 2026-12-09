@@ -1,40 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mobile & Web Camera App</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pro Mobile & Web Camera</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="app">
+    <!-- Top Bar: Aspect Ratios + Settings -->
+    <header class="top-bar">
+      <div class="ratio-group" role="group" aria-label="Aspect Ratio">
+        <button type="button" class="ratio-btn active" data-ratio="full">Full</button>
+        <button type="button" class="ratio-btn" data-ratio="3/4">3:4</button>
+        <button type="button" class="ratio-btn" data-ratio="16/9">16:9</button>
+      </div>
+      <button type="button" id="settings-btn" class="pill-btn">⚙ Settings</button>
+    </header>
 
-  <main class="app-container">
-    <!-- Live Camera & Captured Photo View -->
-    <div class="viewfinder">
-      <!-- playsinline is required for iOS Safari to play video inline instead of fullscreen -->
-      <video id="video" autoplay playsinline muted></video>
-      <img id="photo-preview" class="hidden" alt="Captured photo">
-      <canvas id="canvas"></canvas>
-      <p id="error-msg" class="hidden"></p>
-    </div>
+    <!-- Main Viewfinder Area -->
+    <section class="stage-area">
+      <div id="viewfinder" class="viewfinder ratio-full">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="photo-preview" class="hidden" alt="Captured photo" />
+        <canvas id="canvas" class="hidden"></canvas>
+        <div id="screen-flash" class="screen-flash hidden"></div>
+        <p id="error-msg" class="error-msg hidden"></p>
+      </div>
 
-    <!-- Bottom Controls Bar -->
-    <div class="controls">
-      <!-- Live Camera Controls -->
-      <div id="live-controls" class="control-group">
-        <button id="switch-btn" class="icon-btn" aria-label="Switch Camera">
-          🔄 Flip
+      <!-- Flash Toggle Positioned on the Right of the Camera -->
+      <aside class="right-rail">
+        <button type="button" id="flash-btn" class="flash-btn" aria-pressed="false" title="Toggle Flash">
+          <span id="flash-icon">⚡</span>
+          <span id="flash-label">Flash Off</span>
         </button>
-        <button id="capture-btn" class="shutter-btn" aria-label="Take Photo"></button>
-        <div class="spacer"></div> <!-- Keeps shutter button centered -->
+      </aside>
+    </section>
+
+    <!-- Settings Drawer (Filters & Camera Options) -->
+    <section id="settings-panel" class="settings-panel hidden" aria-label="Filter and Camera Settings">
+      <div class="settings-header">
+        <h2>Filters & Settings</h2>
+        <button type="button" id="close-settings-btn" class="icon-close" aria-label="Close Settings">✕</button>
       </div>
 
-      <!-- Post-Capture Controls -->
-      <div id="preview-controls" class="control-group hidden">
-        <button id="retake-btn" class="action-btn secondary">✕ Retake</button>
-        <a id="download-btn" class="action-btn primary" download="camera-photo.png">⬇ Save Photo</a>
+      <div class="setting-block">
+        <span class="setting-title">Filters</span>
+        <div id="filter-list" class="filter-list">
+          <button type="button" class="filter-chip active" data-filter="none">Normal</button>
+          <button type="button" class="filter-chip" data-filter="vivid">Vivid</button>
+          <button type="button" class="filter-chip" data-filter="bw">B&amp;W</button>
+          <button type="button" class="filter-chip" data-filter="sepia">Sepia</button>
+          <button type="button" class="filter-chip" data-filter="cool">Cool</button>
+          <button type="button" class="filter-chip" data-filter="warm">Warm</button>
+        </div>
       </div>
-    </div>
+
+      <div class="setting-block row-between">
+        <label for="mirror-toggle" class="setting-title">Mirror Front Camera</label>
+        <input type="checkbox" id="mirror-toggle" checked />
+      </div>
+    </section>
+
+    <!-- Photo Editor Panel (Shown After Capture) -->
+    <section id="editor-panel" class="editor-panel hidden" aria-label="Edit Photo">
+      <div class="editor-sliders">
+        <label class="slider-row">
+          <span>Brightness</span>
+          <input type="range" id="brightness-range" min="50" max="150" value="100" />
+          <span id="brightness-val">100%</span>
+        </label>
+        <label class="slider-row">
+          <span>Contrast</span>
+          <input type="range" id="contrast-range" min="50" max="150" value="100" />
+          <span id="contrast-val">100%</span>
+        </label>
+        <label class="slider-row">
+          <span>Saturation</span>
+          <input type="range" id="saturation-range" min="0" max="200" value="100" />
+          <span id="saturation-val">100%</span>
+        </label>
+      </div>
+      <div class="editor-actions">
+        <button type="button" id="rotate-btn" class="mini-btn">↻ Rotate 90°</button>
+        <button type="button" id="reset-edit-btn" class="mini-btn">Reset Edits</button>
+      </div>
+    </section>
+
+    <!-- Bottom Controls -->
+    <footer class="controls">
+      <div id="live-controls" class="control-row">
+        <button type="button" id="switch-btn" class="pill-btn">🔄 Flip</button>
+        <button type="button" id="capture-btn" class="shutter-btn" aria-label="Capture Photo"></button>
+        <div class="spacer"></div>
+      </div>
+
+      <div id="preview-controls" class="control-row hidden">
+        <button type="button" id="retake-btn" class="action-btn secondary">Retake</button>
+        <button type="button" id="share-btn" class="action-btn accent">Share</button>
+        <button type="button" id="save-btn" class="action-btn primary">Save</button>
+      </div>
+    </footer>
+
+    <p id="status-toast" class="status-toast hidden"></p>
   </main>
 
   <script src="script.js"></script>
