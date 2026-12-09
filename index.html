@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mobile & Web Camera App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Live Camera & Captured Photo View -->
+    <div class="viewfinder">
+      <!-- playsinline is required for iOS Safari to play video inline instead of fullscreen -->
+      <video id="video" autoplay playsinline muted></video>
+      <img id="photo-preview" class="hidden" alt="Captured photo">
+      <canvas id="canvas"></canvas>
+      <p id="error-msg" class="hidden"></p>
+    </div>
+
+    <!-- Bottom Controls Bar -->
+    <div class="controls">
+      <!-- Live Camera Controls -->
+      <div id="live-controls" class="control-group">
+        <button id="switch-btn" class="icon-btn" aria-label="Switch Camera">
+          🔄 Flip
+        </button>
+        <button id="capture-btn" class="shutter-btn" aria-label="Take Photo"></button>
+        <div class="spacer"></div> <!-- Keeps shutter button centered -->
+      </div>
+
+      <!-- Post-Capture Controls -->
+      <div id="preview-controls" class="control-group hidden">
+        <button id="retake-btn" class="action-btn secondary">✕ Retake</button>
+        <a id="download-btn" class="action-btn primary" download="camera-photo.png">⬇ Save Photo</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
